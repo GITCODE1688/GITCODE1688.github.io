@@ -12,6 +12,14 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
+      },
+      build: {
+        rollupOptions: {
+          input: {
+            index: path.resolve(__dirname, 'index.html'),
+            page: path.resolve(__dirname, 'page.html')
+          }
+        }
       }
     };
 });
