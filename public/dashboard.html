@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>生活氣象看板</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #0b0f19;
+    color: #f1f5f9;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    padding: 20px;
+    text-align: center;
+  }
+  #sleep-banner {
+    display: none;
+    background-color: #4f46e5;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+  .clock-box {
+    margin-bottom: 20px;
+    padding: 24px 20px;
+    background-color: #161e2e;
+    border-radius: 16px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  .analog-clock {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    border: 4px solid #38bdf8;
+    border-radius: 50%;
+    background-color: #0b0f19;
+    margin: 10px 28px;
+  }
+  .center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    margin-top: -5px;
+    margin-left: -5px;
+    z-index: 10;
+  }
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    -webkit-transform-origin: bottom center;
+    transform-origin: bottom center;
+    border-radius: 4px;
+  }
+  .hour-hand { width: 5px; height: 36px; margin-left: -2.5px; background-color: #f1f5f9; z-index: 3; }
+  .min-hand { width: 3px; height: 50px; margin-left: -1.5px; background-color: #38bdf8; z-index: 4; }
+  .sec-hand { width: 2px; height: 58px; margin-left: -1px; background-color: #fbbf24; z-index: 5; }
+  .digital-box { margin: 10px 20px; text-align: center; }
+  #time { font-size: 72px; font-weight: bold; letter-spacing: 3px; color: #38bdf8; line-height: 1.1; }
+  #date { font-size: 22px; color: #94a3b8; margin-top: 8px; }
+  .weather-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+  }
+  .card {
+    background-color: #161e2e;
+    border-radius: 14px;
+    padding: 16px 12px;
+    margin: 8px;
+    width: 140px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .card.home-card {
+    width: 296px;
+    padding: 20px 16px;
+    border-color: #38bdf8;
+    background-color: #1a253a;
+  }
+  .city { font-size: 20px; font-weight: bold; color: #e2e8f0; margin-bottom: 8px; }
+  .home-card .city { font-size: 26px; color: #38bdf8; }
+  .temp { font-size: 32px; font-weight: bold; color: #fbbf24; margin: 6px 0; }
+  .home-card .temp { font-size: 48px; margin: 10px 0; }
+  .desc { font-size: 15px; color: #94a3b8; }
+  .home-card .desc { font-size: 18px; color: #e2e8f0; }
+  .rain { font-size: 14px; color: #38bdf8; margin-top: 4px; }
+  .home-card .rain { font-size: 17px; margin-top: 6px; }
+  .bottom-bar {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .btn {
+    background-color: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    margin: 4px;
+    cursor: pointer;
+  }
+  .btn-active {
+    background-color: #065f46;
+    color: #6ee7b7;
+    border-color: #10b981;
+  }
+  .btn-primary {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+  }
+  #settings-panel {
+    display: none;
+    background-color: #161e2e;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 12px;
+    text-align: left;
+  }
+  .add-row {
+    display: -webkit-flex;
+    display: flex;
+    margin-bottom: 12px;
+  }
+  #city-input {
+    -webkit-flex: 1;
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background-color: #0b0f19;
+    color: #f1f5f9;
+    font-size: 16px;
+    margin-right: 8px;
+  }
+  .tag-list {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin: 4px;
+    font-size: 14px;
+  }
+  .tag-del {
+    color: #f87171;
+    margin-left: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  #msg { font-size: 13px; color: #fbbf24; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+  <div id="sleep-banner" onclick="this.style.display='none'">
+    🌙 已經 22:30 了，該去睡囉！（點此關閉）
+  </div>
+
+  <div class="clock-box">
+    <div class="analog-clock">
+      <div class="hand hour-hand" id="hour-hand"></div>
+      <div class="hand min-hand" id="min-hand"></div>
+      <div class="hand sec-hand" id="sec-hand"></div>
+      <div class="center-dot"></div>
+    </div>
+    <div class="digital-box">
+      <div id="time">00:00:00</div>
+      <div id="date">載入中...</div>
+    </div>
+  </div>
+
+  <div class="weather-grid" id="weather-grid"></div>
+
+  <div class="bottom-bar">
+    <button class="btn" id="alarm-btn" onclick="toggleAlarm()">🔕 22:30 睡覺提醒：未開啟</button>
+    <button class="btn" onclick="toggleSettings()">⚙️ 管理城市</button>
+  </div>
+
+  <div id="settings-panel">
+    <div class="add-row">
+      <input type="text" id="city-input" placeholder="輸入城市名稱 (例如：桃園、花蓮、東京)">
+      <button class="btn btn-primary" onclick="addCity()">新增</button>
+    </div>
+    <div id="msg"></div>
+    <div class="tag-list" id="tag-list"></div>
+  </div>
+
+<script>
+  var defaultCities = [
+    { name: '頭份', lat: 24.6850, lon: 120.9103 },
+    { name: '台北', lat: 25.0330, lon: 121.5654 },
+    { name: '新竹', lat: 24.8138, lon: 120.9675 },
+    { name: '台中', lat: 24.1477, lon: 120.6736 },
+    { name: '彰化', lat: 24.0518, lon: 120.5161 },
+    { name: '台南', lat: 22.9999, lon: 120.2269 },
+    { name: '高雄', lat: 22.6273, lon: 120.3014 }
+  ];
+
+  var cities = defaultCities;
+  var homeCity = '頭份';
+  try {
+    var saved = localStorage.getItem('my_weather_cities');
+    if (saved) { cities = JSON.parse(saved); }
+    var savedHome = localStorage.getItem('my_home_city');
+    if (savedHome) { homeCity = savedHome; }
+  } catch (e) {}
+
+  function saveCities() {
+    try { localStorage.setItem('my_weather_cities', JSON.stringify(cities)); } catch (e) {}
+  }
+
+  function setHomeCity(name) {
+    homeCity = name;
+    try { localStorage.setItem('my_home_city', homeCity); } catch (e) {}
+    initWeather();
+  }
+
+  /* 聲音與 22:30 睡覺提醒 */
+  var audioCtx = null;
+  var alarmEnabled = false;
+  var lastAlarmDay = '';
+
+  function playTone(freq, delay, duration) {
+    if (!audioCtx) return;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  }
+
+  function playChime() {
+    playTone(523.25, 0, 0.3);
+    playTone(659.25, 0.25, 0.3);
+    playTone(783.99, 0.5, 0.6);
+  }
+
+  function toggleAlarm() {
+    var btn = document.getElementById('alarm-btn');
+    if (!alarmEnabled) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !audioCtx) { audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
+      playTone(659.25, 0, 0.2);
+      alarmEnabled = true;
+      btn.innerHTML = '🔔 22:30 睡覺提醒：已開啟';
+      btn.className = 'btn btn-active';
+    } else {
+      alarmEnabled = false;
+      btn.innerHTML = '🔕 22:30 睡覺提醒：未開啟';
+      btn.className = 'btn';
+    }
+  }
+
+  function toggleSettings() {
+    var p = document.getElementById('settings-panel');
+    p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+    renderTags();
+  }
+
+  function renderTags() {
+    var list = document.getElementById('tag-list');
+    var html = '';
+    for (var i = 0; i < cities.length; i++) {
+      html += '<div class="tag">' + cities[i].name +
+              '<span class="tag-del" onclick="removeCity(' + i + ')">✕</span></div>';
+    }
+    list.innerHTML = html;
+  }
+
+  function removeCity(index) {
+    cities.splice(index, 1);
+    saveCities();
+    renderTags();
+    initWeather();
+  }
+
+  function addCity() {
+    var input = document.getElementById('city-input');
+    var name = input.value.replace(/^\s+|\s+$/g, '');
+    var msg = document.getElementById('msg');
+    if (!name) return;
+
+    msg.innerHTML = '搜尋「' + name + '」中...';
+    var xhr = new XMLHttpRequest();
+    var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(name) + '&count=1&language=zh';
+    xhr.open('GET', url, true);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          try {
+            var res = JSON.parse(xhr.responseText);
+            if (res.results && res.results.length > 0) {
+              var loc = res.results[0];
+              cities.push({ name: name, lat: loc.latitude, lon: loc.longitude });
+              saveCities();
+              input.value = '';
+              msg.innerHTML = '';
+              renderTags();
+              initWeather();
+            } else {
+              msg.innerHTML = '找不到「' + name + '」，請換個寫法試試';
+            }
+          } catch (e) { msg.innerHTML = '搜尋發生錯誤'; }
+        } else {
+          msg.innerHTML = '連線失敗，請稍後再試';
+        }
+      }
+    };
+    xhr.send();
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function setRotate(id, deg) {
+    var el = document.getElementById(id);
+    var val = 'rotate(' + deg + 'deg)';
+    el.style.webkitTransform = val;
+    el.style.transform = val;
+  }
+
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    document.getElementById('time').innerHTML = pad(h) + ':' + pad(m) + ':' + pad(s);
+    var days = ['日', '一', '二', '三', '四', '五', '六'];
+    document.getElementById('date').innerHTML = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' + days[now.getDay()];
+    setRotate('sec-hand', s * 6);
+    setRotate('min-hand', m * 6 + s * 0.1);
+    setRotate('hour-hand', (h % 12) * 30 + m * 0.5);
+
+    if (alarmEnabled && h === 22 && m === 30 && s === 0) {
+      var todayStr = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+      if (lastAlarmDay !== todayStr) {
+        lastAlarmDay = todayStr;
+        playChime();
+        document.getElementById('sleep-banner').style.display = 'block';
+      }
+    }
+  }
+
+  function getWeatherText(code) {
+    if (code === 0) return '☀️ 晴朗';
+    if (code >= 1 && code <= 3) return '⛅ 多雲';
+    if (code === 45 || code === 48) return '🌫️ 有霧';
+    if (code >= 51 && code <= 67) return '🌧️ 下雨';
+    if (code >= 80 && code <= 82) return '🌦️ 陣雨';
+    if (code >= 95) return '⛈️ 雷雨';
+    return '☁️ 陰天';
+  }
+
+  function fetchWeather(city, index) {
+    var xhr = new XMLHttpRequest();
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon + '&current_weather=true&hourly=precipitation_probability&timezone=auto&forecast_days=1';
+    xhr.open('GET', url, true);
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var w = data.current_weather;
+          document.getElementById('temp-' + index).innerHTML = Math.round(w.temperature) + '°C';
+          document.getElementById('desc-' + index).innerHTML = getWeatherText(w.weathercode);
+          var hr = new Date().getHours();
+          var rainProb = (data.hourly && data.hourly.precipitation_probability) ? data.hourly.precipitation_probability[hr] : '--';
+          document.getElementById('rain-' + index).innerHTML = '💧 ' + rainProb + '%';
+        } catch (e) {}
+      }
+    };
+    xhr.send();
+  }
+
+  function initWeather() {
+    var grid = document.getElementById('weather-grid');
+    var sorted = [];
+    for (var i = 0; i < cities.length; i++) {
+      if (cities[i].name === homeCity) {
+        sorted.unshift(cities[i]);
+      } else {
+        sorted.push(cities[i]);
+      }
+    }
+
+    var html = '';
+    for (var j = 0; j < sorted.length; j++) {
+      var isHome = (sorted[j].name === homeCity);
+      var cardClass = isHome ? 'card home-card' : 'card';
+      var title = isHome ? '📍 ' + sorted[j].name : sorted[j].name;
+      html += '<div class="' + cardClass + '" onclick="setHomeCity(\'' + sorted[j].name + '\')">' +
+                '<div class="city">' + title + '</div>' +
+                '<div class="temp" id="temp-' + j + '">--°C</div>' +
+                '<div class="desc" id="desc-' + j + '">更新中...</div>' +
+                '<div class="rain" id="rain-' + j + '">💧 --%</div>' +
+              '</div>';
+    }
+    grid.innerHTML = html;
+    for (var k = 0; k < sorted.length; k++) {
+      fetchWeather(sorted[k], k);
+    }
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  initWeather();
+  setInterval(initWeather, 1800000);
+</script>
+</body>
+</html>
