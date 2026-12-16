@@ -31,13 +31,6 @@ const App: React.FC = () => {
             即時時間與訊息展示
           </h1>
         </header>
-
-        <section className="mb-8 text-center">
-          <p className="text-slate-400 text-sm mb-2">the wealth protocol</p>
-          <div className="text-6xl font-mono font-bold text-sky-400 tracking-wider">
-            {currentTime.toLocaleTimeString('zh-TW', { hour12: false })}
-          </div>
-        </section>
         
         <section className="mb-8 text-center">
           <p className="text-slate-400 text-sm mb-2">目前時間</p>
@@ -85,6 +78,14 @@ const App: React.FC = () => {
         <p className="text-slate-500 text-sm">
           React + TypeScript + Tailwind CSS 範例
         </p>
+        <a
+          href="https://www.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block text-sky-400 underline underline-offset-4 hover:text-sky-300"
+        >
+          前往 Google 首頁
+        </a>
       </footer>
     </div>
   );
