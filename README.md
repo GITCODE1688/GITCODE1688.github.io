@@ -1,14 +1,6 @@
-# Run and deploy your AI Studio app
+# 對外網址
+https://gitcode1688.github.io/   +   FILENAME
 
-This contains everything you need to run your app locally.
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## e.g.
+https://gitcode1688.github.io/The_Wealth_Protocol.html
+https://gitcode1688.github.io/msg.html
