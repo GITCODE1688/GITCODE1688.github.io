@@ -84,7 +84,7 @@ const App: React.FC = () => {
           rel="noopener noreferrer"
           className="mt-3 inline-block text-sky-400 underline underline-offset-4 hover:text-sky-300"
         >
-          前往 TheWealthProtocol 首頁
+          前往 ./TheWealthProtocol 首頁
         </a>
       </footer>
     </div>
