@@ -78,12 +78,15 @@ const App: React.FC = () => {
         <p className="text-slate-500 text-sm">
           React + TypeScript + Tailwind CSS 範例
         </p>
+         <p className="text-slate-500 text-sm">
         <a
           href="/about-me.html"
           className="mt-3 inline-block text-sky-400 underline underline-offset-4 hover:text-sky-300"
         >
           About Me
         </a>
+           </p>
+         <p className="text-slate-500 text-sm">
         <a
           href="./TheWealthProtocol/"
           target="_blank"
@@ -92,6 +95,7 @@ const App: React.FC = () => {
         >
           前往 ./TheWealthProtocol 首頁
         </a>
+         </p>
       </footer>
     </div>
   );
