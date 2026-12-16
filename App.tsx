@@ -79,12 +79,12 @@ const App: React.FC = () => {
           React + TypeScript + Tailwind CSS 範例
         </p>
         <a
-          href="https://www.google.com/"
+          href="https://gitcode1688.github.io/TheWealthProtocol/"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-3 inline-block text-sky-400 underline underline-offset-4 hover:text-sky-300"
         >
-          前往 Google 首頁
+          前往 TheWealthProtocol 首頁
         </a>
       </footer>
     </div>
