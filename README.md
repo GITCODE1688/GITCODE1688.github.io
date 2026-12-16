@@ -28,5 +28,5 @@
 
 ## 根目錄既有網頁
 
-- https://gitcode1688.github.io/The_Wealth_Protocol.html
+- https://gitcode1688.github.io/TheWealthProtocol/
 - https://gitcode1688.github.io/msg.html
