@@ -17,8 +17,7 @@ export default defineConfig(({ mode }) => {
         rollupOptions: {
           input: {
             index: path.resolve(__dirname, 'index.html'),
-            page: path.resolve(__dirname, 'page.html'),
-            msg: path.resolve(__dirname, 'public/msg.html')
+            aboutMe: path.resolve(__dirname, 'about-me.html')
           }
         }
       }

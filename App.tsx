@@ -79,6 +79,12 @@ const App: React.FC = () => {
           React + TypeScript + Tailwind CSS 範例
         </p>
         <a
+          href="/about-me.html"
+          className="mt-3 inline-block text-sky-400 underline underline-offset-4 hover:text-sky-300"
+        >
+          About Me
+        </a>
+        <a
           href="./TheWealthProtocol/"
           target="_blank"
           rel="noopener noreferrer"
