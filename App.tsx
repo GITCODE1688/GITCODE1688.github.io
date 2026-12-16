@@ -88,6 +88,16 @@ const App: React.FC = () => {
            </p>
          <p className="text-slate-500 text-sm">
         <a
+          href="dashboard.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block text-sky-400 underline underline-offset-4 hover:text-sky-300"
+        >
+          前往 生活看版
+        </a>
+         </p>
+         <p className="text-slate-500 text-sm">
+        <a
           href="./TheWealthProtocol/"
           target="_blank"
           rel="noopener noreferrer"
