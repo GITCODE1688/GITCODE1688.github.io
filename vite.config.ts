@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
           input: {
             index: path.resolve(__dirname, 'index.html'),
             page: path.resolve(__dirname, 'page.html'),
-            msg: path.resolve(__dirname, 'msg/msg.html')
+            msg: path.resolve(__dirname, 'public/msg.html')
           }
         }
       }
