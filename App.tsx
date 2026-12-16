@@ -33,6 +33,13 @@ const App: React.FC = () => {
         </header>
 
         <section className="mb-8 text-center">
+          <p className="text-slate-400 text-sm mb-2">the wealth protocol</p>
+          <div className="text-6xl font-mono font-bold text-sky-400 tracking-wider">
+            {currentTime.toLocaleTimeString('zh-TW', { hour12: false })}
+          </div>
+        </section>
+        
+        <section className="mb-8 text-center">
           <p className="text-slate-400 text-sm mb-2">目前時間</p>
           <div className="text-6xl font-mono font-bold text-sky-400 tracking-wider">
             {currentTime.toLocaleTimeString('zh-TW', { hour12: false })}
