@@ -47,7 +47,7 @@ function AboutMe() {
               </div>
               <div className="fact-item fact-wide">
                 <dt>Activity areas</dt>
-                <dd>Taipei, Hsinchu, Toufen, Taichung, Changhua</dd>
+                <dd>Taipei, Hsinchu, Toufen, Changhua</dd>
               </div>
             </dl>
           </section>
