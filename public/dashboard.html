@@ -27,8 +27,8 @@
     cursor: pointer;
   }
   .clock-box {
-    margin-bottom: 20px;
-    padding: 24px 20px;
+    margin-bottom: 16px;
+    padding: 20px;
     background-color: #161e2e;
     border-radius: 16px;
     display: -webkit-flex;
@@ -42,12 +42,12 @@
   }
   .analog-clock {
     position: relative;
-    width: 140px;
-    height: 140px;
+    width: 130px;
+    height: 130px;
     border: 4px solid #38bdf8;
     border-radius: 50%;
     background-color: #0b0f19;
-    margin: 10px 28px;
+    margin: 8px 24px;
   }
   .center-dot {
     position: absolute;
@@ -69,12 +69,41 @@
     transform-origin: bottom center;
     border-radius: 4px;
   }
-  .hour-hand { width: 5px; height: 36px; margin-left: -2.5px; background-color: #f1f5f9; z-index: 3; }
-  .min-hand { width: 3px; height: 50px; margin-left: -1.5px; background-color: #38bdf8; z-index: 4; }
-  .sec-hand { width: 2px; height: 58px; margin-left: -1px; background-color: #fbbf24; z-index: 5; }
-  .digital-box { margin: 10px 20px; text-align: center; }
-  #time { font-size: 72px; font-weight: bold; letter-spacing: 3px; color: #38bdf8; line-height: 1.1; }
-  #date { font-size: 22px; color: #94a3b8; margin-top: 8px; }
+  .hour-hand { width: 5px; height: 34px; margin-left: -2.5px; background-color: #f1f5f9; z-index: 3; }
+  .min-hand { width: 3px; height: 46px; margin-left: -1.5px; background-color: #38bdf8; z-index: 4; }
+  .sec-hand { width: 2px; height: 54px; margin-left: -1px; background-color: #fbbf24; z-index: 5; }
+  .digital-box { margin: 8px 20px; text-align: center; }
+  #time { font-size: 68px; font-weight: bold; letter-spacing: 3px; color: #38bdf8; line-height: 1.1; }
+  #date { font-size: 20px; color: #94a3b8; margin-top: 8px; }
+
+  /* 番茄鐘區塊 */
+  .pomo-card {
+    max-width: 720px;
+    margin: 0 auto 16px;
+    padding: 16px 20px;
+    background-color: #161e2e;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  .pomo-left {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    margin: 4px 0;
+  }
+  .pomo-title { font-size: 18px; font-weight: bold; color: #f87171; margin-right: 16px; }
+  #pomo-display { font-size: 36px; font-weight: bold; color: #f1f5f9; letter-spacing: 2px; }
+  .pomo-btns { margin: 4px 0; }
+
   .weather-grid {
     display: -webkit-flex;
     display: flex;
@@ -118,7 +147,7 @@
     color: #94a3b8;
     border: 1px solid #334155;
     border-radius: 8px;
-    padding: 8px 16px;
+    padding: 8px 14px;
     font-size: 14px;
     margin: 4px;
     cursor: pointer;
@@ -200,6 +229,18 @@
     </div>
   </div>
 
+  <div class="pomo-card">
+    <div class="pomo-left">
+      <div class="pomo-title">🍅 番茄鐘</div>
+      <div id="pomo-display">25:00</div>
+    </div>
+    <div class="pomo-btns">
+      <button class="btn btn-primary" id="pomo-toggle" onclick="togglePomo()">▶ 開始</button>
+      <button class="btn" onclick="resetPomo(25)">↺ 25分</button>
+      <button class="btn" onclick="resetPomo(5)">☕ 5分</button>
+    </div>
+  </div>
+
   <div class="weather-grid" id="weather-grid"></div>
 
   <div class="bottom-bar">
@@ -246,10 +287,16 @@
     initWeather();
   }
 
-  /* 聲音與 22:30 睡覺提醒 */
+  /* 聲音引擎 */
   var audioCtx = null;
   var alarmEnabled = false;
   var lastAlarmDay = '';
+
+  function unlockAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !audioCtx) { audioCtx = new AC(); }
+    if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
+  }
 
   function playTone(freq, delay, duration) {
     if (!audioCtx) return;
@@ -274,9 +321,7 @@
   function toggleAlarm() {
     var btn = document.getElementById('alarm-btn');
     if (!alarmEnabled) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC && !audioCtx) { audioCtx = new AC(); }
-      if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
+      unlockAudio();
       playTone(659.25, 0, 0.2);
       alarmEnabled = true;
       btn.innerHTML = '🔔 22:30 睡覺提醒：已開啟';
@@ -288,6 +333,38 @@
     }
   }
 
+  /* 番茄鐘邏輯 */
+  var pomoSeconds = 25 * 60;
+  var pomoRunning = false;
+
+  function renderPomo() {
+    var m = Math.floor(pomoSeconds / 60);
+    var s = pomoSeconds % 60;
+    document.getElementById('pomo-display').innerHTML = pad(m) + ':' + pad(s);
+  }
+
+  function togglePomo() {
+    unlockAudio();
+    var btn = document.getElementById('pomo-toggle');
+    if (!pomoRunning) {
+      if (pomoSeconds <= 0) { pomoSeconds = 25 * 60; }
+      pomoRunning = true;
+      btn.innerHTML = '⏸ 暫停';
+    } else {
+      pomoRunning = false;
+      btn.innerHTML = '▶ 繼續';
+    }
+    renderPomo();
+  }
+
+  function resetPomo(mins) {
+    pomoRunning = false;
+    pomoSeconds = mins * 60;
+    document.getElementById('pomo-toggle').innerHTML = '▶ 開始';
+    renderPomo();
+  }
+
+  /* 城市管理 */
   function toggleSettings() {
     var p = document.getElementById('settings-panel');
     p.style.display = (p.style.display === 'block') ? 'none' : 'block';
@@ -371,6 +448,19 @@
         lastAlarmDay = todayStr;
         playChime();
         document.getElementById('sleep-banner').style.display = 'block';
+      }
+    }
+
+    if (pomoRunning) {
+      if (pomoSeconds > 0) {
+        pomoSeconds--;
+        renderPomo();
+        if (pomoSeconds === 0) {
+          pomoRunning = false;
+          document.getElementById('pomo-toggle').innerHTML = '▶ 開始';
+          document.getElementById('pomo-display').innerHTML = '🎉 時間到';
+          playChime();
+        }
       }
     }
   }
