@@ -75,6 +75,7 @@
   .digital-box { margin: 8px 20px; text-align: center; }
   #time { font-size: 68px; font-weight: bold; letter-spacing: 3px; color: #38bdf8; line-height: 1.1; }
   #date { font-size: 20px; color: #94a3b8; margin-top: 8px; }
+  #sun-times { font-size: 16px; color: #fbbf24; margin-top: 8px; }
 
   /* 番茄鐘區塊 */
   .pomo-card {
@@ -226,6 +227,7 @@
     <div class="digital-box">
       <div id="time">00:00:00</div>
       <div id="date">載入中...</div>
+      <div id="sun-times">🌅 --:-- &nbsp;&nbsp; 🌇 --:--</div>
     </div>
   </div>
 
@@ -244,6 +246,7 @@
   <div class="weather-grid" id="weather-grid"></div>
 
   <div class="bottom-bar">
+    <button class="btn" id="chime-btn" onclick="toggleHourlyChime()">🔕 整點報時：未開啟</button>
     <button class="btn" id="alarm-btn" onclick="toggleAlarm()">🔕 22:30 睡覺提醒：未開啟</button>
     <button class="btn" onclick="toggleSettings()">⚙️ 管理城市</button>
   </div>
@@ -291,6 +294,8 @@
   var audioCtx = null;
   var alarmEnabled = false;
   var lastAlarmDay = '';
+  var hourlyChimeEnabled = false;
+  var lastChimeHour = -1;
 
   function unlockAudio() {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -316,6 +321,26 @@
     playTone(523.25, 0, 0.3);
     playTone(659.25, 0.25, 0.3);
     playTone(783.99, 0.5, 0.6);
+  }
+
+  function playHourlyChime() {
+    playTone(587.33, 0, 0.2);
+    playTone(880.00, 0.18, 0.45);
+  }
+
+  function toggleHourlyChime() {
+    var btn = document.getElementById('chime-btn');
+    if (!hourlyChimeEnabled) {
+      unlockAudio();
+      playHourlyChime();
+      hourlyChimeEnabled = true;
+      btn.innerHTML = '🔔 整點報時：已開啟';
+      btn.className = 'btn btn-active';
+    } else {
+      hourlyChimeEnabled = false;
+      btn.innerHTML = '🔕 整點報時：未開啟';
+      btn.className = 'btn';
+    }
   }
 
   function toggleAlarm() {
@@ -442,6 +467,15 @@
     setRotate('min-hand', m * 6 + s * 0.1);
     setRotate('hour-hand', (h % 12) * 30 + m * 0.5);
 
+    /* 整點報時 (08:00 ~ 22:00) */
+    if (hourlyChimeEnabled && m === 0 && s === 0 && h >= 8 && h <= 22) {
+      if (lastChimeHour !== h) {
+        lastChimeHour = h;
+        playHourlyChime();
+      }
+    }
+
+    /* 22:30 睡覺提醒 */
     if (alarmEnabled && h === 22 && m === 30 && s === 0) {
       var todayStr = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
       if (lastAlarmDay !== todayStr) {
@@ -451,6 +485,7 @@
       }
     }
 
+    /* 番茄鐘倒數 */
     if (pomoRunning) {
       if (pomoSeconds > 0) {
         pomoSeconds--;
@@ -477,7 +512,10 @@
 
   function fetchWeather(city, index) {
     var xhr = new XMLHttpRequest();
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon + '&current_weather=true&hourly=precipitation_probability&timezone=auto&forecast_days=1';
+    var isHome = (city.name === homeCity);
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon +
+              '&current_weather=true&hourly=precipitation_probability&timezone=auto&forecast_days=1' +
+              (isHome ? '&daily=sunrise,sunset' : '');
     xhr.open('GET', url, true);
     xhr.onreadystatechange = function() {
       if (xhr.readyState === 4 && xhr.status === 200) {
@@ -489,6 +527,12 @@
           var hr = new Date().getHours();
           var rainProb = (data.hourly && data.hourly.precipitation_probability) ? data.hourly.precipitation_probability[hr] : '--';
           document.getElementById('rain-' + index).innerHTML = '💧 ' + rainProb + '%';
+
+          if (isHome && data.daily && data.daily.sunrise && data.daily.sunset) {
+            var sr = data.daily.sunrise[0].slice(-5);
+            var ss = data.daily.sunset[0].slice(-5);
+            document.getElementById('sun-times').innerHTML = '🌅 日出 ' + sr + ' &nbsp;&nbsp; 🌇 日落 ' + ss;
+          }
         } catch (e) {}
       }
     };
