@@ -12,25 +12,25 @@
     background-color: #0b0f19;
     color: #f1f5f9;
     font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
-    padding: 20px;
+    padding: 10px 14px;
     text-align: center;
   }
   #sleep-banner {
     display: none;
     background-color: #4f46e5;
     color: #ffffff;
-    padding: 14px 20px;
-    border-radius: 12px;
-    font-size: 20px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 16px;
     font-weight: bold;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     cursor: pointer;
   }
   .clock-box {
-    margin-bottom: 16px;
-    padding: 20px;
+    margin-bottom: 10px;
+    padding: 12px 16px;
     background-color: #161e2e;
-    border-radius: 16px;
+    border-radius: 14px;
     display: -webkit-flex;
     display: flex;
     -webkit-align-items: center;
@@ -42,23 +42,23 @@
   }
   .analog-clock {
     position: relative;
-    width: 130px;
-    height: 130px;
-    border: 4px solid #38bdf8;
+    width: 100px;
+    height: 100px;
+    border: 3px solid #38bdf8;
     border-radius: 50%;
     background-color: #0b0f19;
-    margin: 8px 24px;
+    margin: 4px 20px;
   }
   .center-dot {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     background-color: #f1f5f9;
     border-radius: 50%;
-    margin-top: -5px;
-    margin-left: -5px;
+    margin-top: -4px;
+    margin-left: -4px;
     z-index: 10;
   }
   .hand {
@@ -69,22 +69,22 @@
     transform-origin: bottom center;
     border-radius: 4px;
   }
-  .hour-hand { width: 5px; height: 34px; margin-left: -2.5px; background-color: #f1f5f9; z-index: 3; }
-  .min-hand { width: 3px; height: 46px; margin-left: -1.5px; background-color: #38bdf8; z-index: 4; }
-  .sec-hand { width: 2px; height: 54px; margin-left: -1px; background-color: #fbbf24; z-index: 5; }
-  .digital-box { margin: 8px 20px; text-align: center; }
-  #time { font-size: 68px; font-weight: bold; letter-spacing: 3px; color: #38bdf8; line-height: 1.1; }
-  #date { font-size: 20px; color: #94a3b8; margin-top: 8px; }
-  #sun-times { font-size: 16px; color: #fbbf24; margin-top: 8px; }
+  .hour-hand { width: 4px; height: 26px; margin-left: -2px; background-color: #f1f5f9; z-index: 3; }
+  .min-hand { width: 3px; height: 36px; margin-left: -1.5px; background-color: #38bdf8; z-index: 4; }
+  .sec-hand { width: 2px; height: 42px; margin-left: -1px; background-color: #fbbf24; z-index: 5; }
+  .digital-box { margin: 4px 16px; text-align: center; }
+  #time { font-size: 54px; font-weight: bold; letter-spacing: 2px; color: #38bdf8; line-height: 1.05; }
+  #date { font-size: 16px; color: #94a3b8; margin-top: 4px; }
+  #sun-times { font-size: 14px; color: #fbbf24; margin-top: 4px; }
 
   /* 番茄鐘區塊 */
   .pomo-card {
     max-width: 720px;
-    margin: 0 auto 16px;
-    padding: 16px 20px;
+    margin: 0 auto 10px;
+    padding: 10px 16px;
     background-color: #161e2e;
     border: 1px solid #263449;
-    border-radius: 14px;
+    border-radius: 12px;
     display: -webkit-flex;
     display: flex;
     -webkit-align-items: center;
@@ -99,11 +99,10 @@
     display: flex;
     -webkit-align-items: center;
     align-items: center;
-    margin: 4px 0;
   }
-  .pomo-title { font-size: 18px; font-weight: bold; color: #f87171; margin-right: 16px; }
-  #pomo-display { font-size: 36px; font-weight: bold; color: #f1f5f9; letter-spacing: 2px; }
-  .pomo-btns { margin: 4px 0; }
+  .pomo-title { font-size: 16px; font-weight: bold; color: #f87171; margin-right: 12px; }
+  #pomo-display { font-size: 28px; font-weight: bold; color: #f1f5f9; letter-spacing: 1px; }
+  .pomo-btns { margin: 2px 0; }
 
   .weather-grid {
     display: -webkit-flex;
@@ -117,30 +116,30 @@
   }
   .card {
     background-color: #161e2e;
-    border-radius: 14px;
-    padding: 16px 12px;
-    margin: 8px;
-    width: 140px;
+    border-radius: 12px;
+    padding: 10px 8px;
+    margin: 5px;
+    width: 124px;
     text-align: center;
     cursor: pointer;
     border: 2px solid transparent;
   }
   .card.home-card {
-    width: 296px;
-    padding: 20px 16px;
+    width: 258px;
+    padding: 10px 12px;
     border-color: #38bdf8;
     background-color: #1a253a;
   }
-  .city { font-size: 20px; font-weight: bold; color: #e2e8f0; margin-bottom: 8px; }
-  .home-card .city { font-size: 26px; color: #38bdf8; }
-  .temp { font-size: 32px; font-weight: bold; color: #fbbf24; margin: 6px 0; }
-  .home-card .temp { font-size: 48px; margin: 10px 0; }
-  .desc { font-size: 15px; color: #94a3b8; }
-  .home-card .desc { font-size: 18px; color: #e2e8f0; }
-  .rain { font-size: 14px; color: #38bdf8; margin-top: 4px; }
-  .home-card .rain { font-size: 17px; margin-top: 6px; }
+  .city { font-size: 17px; font-weight: bold; color: #e2e8f0; margin-bottom: 4px; }
+  .home-card .city { font-size: 21px; color: #38bdf8; }
+  .temp { font-size: 26px; font-weight: bold; color: #fbbf24; margin: 4px 0; }
+  .home-card .temp { font-size: 36px; margin: 4px 0; }
+  .desc { font-size: 13px; color: #94a3b8; }
+  .home-card .desc { font-size: 15px; color: #e2e8f0; }
+  .rain { font-size: 13px; color: #38bdf8; margin-top: 3px; }
+  .home-card .rain { font-size: 14px; margin-top: 4px; }
   .bottom-bar {
-    margin-top: 20px;
+    margin-top: 10px;
     text-align: center;
   }
   .btn {
@@ -148,9 +147,9 @@
     color: #94a3b8;
     border: 1px solid #334155;
     border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 14px;
-    margin: 4px;
+    padding: 6px 12px;
+    font-size: 13px;
+    margin: 3px;
     cursor: pointer;
   }
   .btn-active {
@@ -167,25 +166,25 @@
     display: none;
     background-color: #161e2e;
     border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 16px;
-    margin-top: 12px;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
     text-align: left;
   }
   .add-row {
     display: -webkit-flex;
     display: flex;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   #city-input {
     -webkit-flex: 1;
     flex: 1;
-    padding: 8px 12px;
+    padding: 6px 10px;
     border-radius: 8px;
     border: 1px solid #334155;
     background-color: #0b0f19;
     color: #f1f5f9;
-    font-size: 16px;
+    font-size: 15px;
     margin-right: 8px;
   }
   .tag-list {
@@ -197,18 +196,18 @@
   .tag {
     background-color: #1e293b;
     color: #e2e8f0;
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 8px;
-    margin: 4px;
-    font-size: 14px;
+    margin: 3px;
+    font-size: 13px;
   }
   .tag-del {
     color: #f87171;
-    margin-left: 8px;
+    margin-left: 6px;
     font-weight: bold;
     cursor: pointer;
   }
-  #msg { font-size: 13px; color: #fbbf24; margin-bottom: 8px; }
+  #msg { font-size: 13px; color: #fbbf24; margin-bottom: 6px; }
 </style>
 </head>
 <body>
